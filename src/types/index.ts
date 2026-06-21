@@ -136,6 +136,78 @@ export interface GameConfig {
   recyclingRates: Record<Rarity, number>;
 }
 
+export type AccidentType = 'mission_failure' | 'repair_failure' | 'severe_overload' | 'durability_zero';
+
+export interface PartStateSnapshot {
+  partId: string;
+  partName: string;
+  partType: PartType;
+  rarity: Rarity;
+  durability: number;
+  maxDurability: number;
+  weight: number;
+  energy: number;
+}
+
+export interface TimelineEvent {
+  id: string;
+  timestamp: number;
+  type: 'info' | 'warning' | 'critical' | 'decision';
+  title: string;
+  description: string;
+  data?: Record<string, unknown>;
+}
+
+export interface AccidentCauseOption {
+  id: string;
+  label: string;
+  description: string;
+  isCorrect: boolean;
+  accuracy: number;
+}
+
+export interface PreventionTip {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface AccidentRecord {
+  id: string;
+  type: AccidentType;
+  robotId: string;
+  robotName: string;
+  robotSnapshot: {
+    totalWeight: number;
+    totalEnergy: number;
+    totalSkillSlots: number;
+    durability: number;
+    maxDurability: number;
+    isOverloaded: boolean;
+    compatibilityIssues: string[];
+    parts: Record<PartType, PartStateSnapshot | null>;
+  };
+  energyPeak: number;
+  compatibilityConflicts: string[];
+  timeline: TimelineEvent[];
+  missionId?: string;
+  missionName?: string;
+  missionDifficulty?: number;
+  repairAttempts?: number;
+  causeOptions: AccidentCauseOption[];
+  selectedCauseId?: string;
+  causeAccuracy?: number;
+  isAnalyzed: boolean;
+  preventionTipsUnlocked: boolean;
+  preventionTips: PreventionTip[];
+  compensationGiven: boolean;
+  compensation: {
+    credits: number;
+    materials: number;
+  };
+  occurredAt: number;
+}
+
 export interface GameState {
   parts: Part[];
   robots: Robot[];
@@ -144,6 +216,7 @@ export interface GameState {
   missionRecords: MissionRecord[];
   repairRecords: RepairRecord[];
   assemblyPlans: AssemblyPlan[];
+  accidentRecords: AccidentRecord[];
   config: GameConfig;
   selectedParts: Record<PartType, Part | null>;
 }
@@ -184,6 +257,18 @@ export interface GameActions {
   openBlindBox: (type: Rarity, free?: boolean) => Part[];
   loadFromStorage: () => void;
   resetGame: () => void;
+  addAccidentRecord: (record: AccidentRecord) => void;
+  analyzeAccident: (accidentId: string, causeId: string) => {
+    accuracy: number;
+    isCorrect: boolean;
+    tipsUnlocked: boolean;
+    compensation: { credits: number; materials: number };
+  };
+  claimAccidentCompensation: (accidentId: string) => boolean;
+  createMissionFailureAccident: (robotId: string, missionId: string, adaptability: number) => AccidentRecord | null;
+  createRepairFailureAccident: (robotId: string, repairAttempts: number) => AccidentRecord | null;
+  createDurabilityZeroAccident: (robotId: string) => AccidentRecord | null;
+  createSevereOverloadAccident: (robotId: string) => AccidentRecord | null;
 }
 
 export type Store = GameState & GameActions;

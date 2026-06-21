@@ -6,6 +6,7 @@ import { AssemblyPage } from './pages/AssemblyPage';
 import { MissionsPage } from './pages/MissionsPage';
 import { RepairPage } from './pages/RepairPage';
 import { ComparePage } from './pages/ComparePage';
+import { BlackBoxPage } from './pages/BlackBoxPage';
 import { ConfigPage } from './pages/ConfigPage';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
             <Route path="/missions" element={<MissionsPage />} />
             <Route path="/repair" element={<RepairPage />} />
             <Route path="/compare" element={<ComparePage />} />
+            <Route path="/blackbox" element={<BlackBoxPage />} />
             <Route path="/config" element={<ConfigPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

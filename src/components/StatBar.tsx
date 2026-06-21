@@ -8,6 +8,7 @@ interface StatBarProps {
   showValue?: boolean;
   showLabel?: boolean;
   size?: 'sm' | 'md' | 'lg';
+  height?: string;
 }
 
 const colorClasses = {
@@ -27,9 +28,12 @@ export function StatBar({
   showValue = true,
   showLabel = true,
   size = 'md',
+  height,
 }: StatBarProps) {
   const percentage = Math.min(100, Math.max(0, (value / max) * 100));
   const isOverloaded = value > max;
+
+  const barHeight = height || (size === 'sm' ? 'h-1.5' : size === 'lg' ? 'h-3' : 'h-2');
 
   return (
     <div className={`${size === 'sm' ? 'space-y-1' : size === 'lg' ? 'space-y-3' : 'space-y-2'}`}>
@@ -49,9 +53,9 @@ export function StatBar({
           )}
         </div>
       )}
-      <div className="stat-bar">
+      <div className={`stat-bar ${barHeight}`}>
         <motion.div
-          className={`stat-bar-fill ${
+          className={`stat-bar-fill ${barHeight} ${
             isOverloaded ? 'bg-neon-red' : colorClasses[color]
           }`}
           initial={{ width: 0 }}

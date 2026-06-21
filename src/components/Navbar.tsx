@@ -9,6 +9,7 @@ import {
   GitCompare,
   Settings,
   Bot,
+  AlertTriangle,
 } from 'lucide-react';
 import { ResourceBar } from './ResourceBar';
 
@@ -19,6 +20,7 @@ const navItems = [
   { path: '/missions', label: '任务派遣', icon: Swords },
   { path: '/repair', label: '维修中心', icon: Heart },
   { path: '/compare', label: '方案对比', icon: GitCompare },
+  { path: '/blackbox', label: '事故黑匣子', icon: AlertTriangle },
   { path: '/config', label: '配置管理', icon: Settings },
 ];
 
